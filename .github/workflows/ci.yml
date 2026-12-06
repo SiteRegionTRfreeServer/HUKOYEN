@@ -1,0 +1,42 @@
+name: HUKOYEN CI
+
+on:
+  push:
+    branches:
+      - main
+      - "research/**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-status-tool:
+    name: Build research status utility
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Compile
+        run: cmake --build build --parallel
+
+      - name: Verify utility
+        run: |
+          ./build/hukoyen-status --version
+          ./build/hukoyen-status
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hukoyen-status-linux-x86_64
+          path: build/hukoyen-status

@@ -55,3 +55,14 @@ jobs:
         run: |
           cd tools
           python3 -m unittest -v test_validate_firmware.py
+
+  momentasecund-trace-validation:
+    name: Test Momentasecund abstract trace validator
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Run Momentasecund tests
+        run: python3 -m unittest discover -s momentasecund -p 'test_*.py' -v
+      - name: Verify command-line interface
+        run: python3 momentasecund/model.py --help

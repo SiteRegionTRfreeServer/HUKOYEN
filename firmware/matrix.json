@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "project": "HUKOYEN",
+  "note": "No Switch 2 firmware compatibility has been verified. This file is a research tracker, not an exploit compatibility list.",
+  "firmware": [
+    {
+      "version": "23.5.0",
+      "build_id": null,
+      "hardware": "Nintendo Switch 2",
+      "status": "NOT_VERIFIED",
+      "test_date": null,
+      "test_method": null,
+      "reviewer": null,
+      "evidence": [],
+      "notes": "No reproducible target-device evidence recorded."
+    }
+  ]
+}

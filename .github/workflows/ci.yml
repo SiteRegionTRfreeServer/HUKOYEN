@@ -40,3 +40,18 @@ jobs:
         with:
           name: hukoyen-status-linux-x86_64
           path: build/hukoyen-status
+
+  firmware-evidence-validation:
+    name: Validate firmware evidence claims
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate firmware matrix
+        run: python3 tools/validate_firmware.py --file firmware/matrix.json
+
+      - name: Test validation rules
+        run: |
+          cd tools
+          python3 -m unittest -v test_validate_firmware.py

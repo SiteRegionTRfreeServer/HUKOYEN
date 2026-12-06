@@ -56,6 +56,19 @@ jobs:
           cd tools
           python3 -m unittest -v test_validate_firmware.py
 
+  research-evidence-validation:
+    name: Validate CVE research evidence ledger
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Validate evidence ledger
+        run: python3 tools/validate_research_evidence.py --file research/cve-2025-10263-evidence.json
+      - name: Test evidence validation rules
+        run: |
+          cd tools
+          python3 -m unittest -v test_validate_research_evidence.py
+
   momentasecund-trace-validation:
     name: Test Momentasecund abstract trace validator
     runs-on: ubuntu-latest

@@ -1,15 +1,12 @@
 name: HUKOYEN simulator scaffold
-
 on:
   push:
     branches:
       - "research/**"
   pull_request:
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   synthetic-platform-tests:
     runs-on: ubuntu-latest
@@ -22,7 +19,7 @@ jobs:
         run: |
           python -m huk_sim > simulator-report.json
           cat simulator-report.json
-          grep -F 'SIMULATOR SCAFFOLD — NOT HARDWARE EMULATION' simulator-report.json
+          python -c 'import json; d=json.load(open("simulator-report.json")); assert d["status"].startswith("SIMULATOR SCAFFOLD")'
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Upload synthetic simulator report
@@ -30,3 +27,21 @@ jobs:
         with:
           name: hukoyen-synthetic-simulator-report
           path: simulator-report.json
+  qemu-system-guest:
+    name: Boot freestanding ARM64 guest on QEMU virt
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install AArch64 cross compiler and QEMU system emulator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-aarch64-linux-gnu qemu-system-arm
+      - name: Compile and boot ARM64 guest
+        run: bash tools/run_qemu_guest.sh
+      - name: Upload guest ELF and serial transcript
+        uses: actions/upload-artifact@v4
+        with:
+          name: hukoyen-qemu-virt-arm64-guest
+          path: |
+            build/hukoyen-guest.elf
+            build/qemu-guest/serial.log

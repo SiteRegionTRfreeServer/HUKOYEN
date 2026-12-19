@@ -1,0 +1,59 @@
+name: QEMU ARM64 smoke test
+
+on:
+  push:
+    branches:
+      - "research/**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qemu-arm64-smoke:
+    name: Run harmless HUKOYEN utility under QEMU AArch64
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install cross-compiler and QEMU user emulator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-aarch64-linux-gnu qemu-user
+
+      - name: Cross-compile the non-exploit status utility
+        run: |
+          aarch64-linux-gnu-g++ \
+            -std=c++17 -O2 -static \
+            -Wall -Wextra -Wpedantic -Werror \
+            tools/status.cpp -o hukoyen-status-aarch64
+          file hukoyen-status-aarch64
+
+      - name: Execute ARM64 binary in QEMU
+        run: |
+          qemu-aarch64 -cpu max ./hukoyen-status-aarch64 --version
+          output="$(qemu-aarch64 -cpu max ./hukoyen-status-aarch64)"
+          printf '%s\n' "$output"
+          printf '%s\n' "$output" | grep -F "HUKOYEN — Nintendo Switch 2 security research"
+          printf '%s\n' "$output" | grep -F "exploitability unverified"
+          printf '%s\n' "$output" | grep -F "This utility performs no device access or exploitation."
+
+      - name: Record scope and limitations
+        run: |
+          {
+            echo "## QEMU ARM64 smoke test"
+            echo
+            echo "- Result: the harmless HUKOYEN status utility was cross-compiled for AArch64 and executed under QEMU user-mode emulation."
+            echo "- CPU model: QEMU `max`; this is not a verified NVIDIA T239 / Cortex-A78C hardware model."
+            echo "- Coverage: AArch64 binary/ABI smoke test only."
+            echo "- Not tested: CVE-2025-10263, Switch 2 silicon, Horizon OS, secure monitor, boot chain, kernel boundary, or privilege escalation."
+            echo "- Conclusion: this run cannot establish vulnerability or kernel access."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload ARM64 smoke-test binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: hukoyen-status-aarch64-qemu-smoke
+          path: hukoyen-status-aarch64

@@ -39,7 +39,7 @@ The canonical matrix is `firmware/matrix.json`. Every exact firmware build remai
 
 | Firmware scope | Status |
 |---|---|
-| 23.5.0 | Not verified |
+| 23.6.0 | Not verified |
 | Other released versions | Not verified |
 | Future versions | Research target; not guaranteed |
 

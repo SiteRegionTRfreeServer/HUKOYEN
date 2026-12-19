@@ -13,6 +13,17 @@
       "reviewer": null,
       "evidence": [],
       "notes": "No reproducible target-device evidence recorded."
+    },
+    {
+      "version": "23.6.0",
+      "build_id": null,
+      "hardware": "Nintendo Switch 2",
+      "status": "NOT_VERIFIED",
+      "test_date": null,
+      "test_method": null,
+      "reviewer": null,
+      "evidence": [],
+      "notes": "Tracked as a research target only. No compatibility or exploitability result has been demonstrated."
     }
   ]
 }

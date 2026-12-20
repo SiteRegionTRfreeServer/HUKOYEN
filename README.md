@@ -8,7 +8,7 @@ HUKOYEN's long-term research goal is to investigate kernel privilege boundaries 
 
 # KERNEL EXPLOIT
 
-**Momentasecund** (Momentasec) is HUKOYEN's kernel-security research component. Version 0.1.0 includes an abstract TLBI/barrier event-trace validator and automated tests. It is a research harness only: it does not emulate Arm hardware, test a Switch 2, or implement a kernel exploit. Its initial research lead is CVE-2025-10263.
+**Momentasecund** (Momentasec) is HUKOYEN's kernel-security research component. Version 0.2.0 includes an abstract TLBI/barrier event-trace validator and automated tests. It is a research harness only: it does not emulate Arm hardware, test a Switch 2, or implement a kernel exploit. Its initial research lead is CVE-2025-10263.
 
 The Xen Project's XSA-493 advisory lists Cortex-A78C among affected CPU families. Public Switch 2 hardware research identifies the NVIDIA T239 as using Cortex-A78C cores, making the CPU-family overlap worth investigating. This does **not** prove that the Switch 2 silicon is affected in the relevant conditions, that Horizon OS exposes the same security boundary, or that a process can escalate to the Horizon kernel.
 
@@ -58,6 +58,9 @@ Only tested and independently reviewed results should ever be marked as supporte
 - `tools/status.cpp` — harmless project-status utility.
 - `CMakeLists.txt` — C++ build definition.
 - `.github/workflows/ci.yml` — build and validation checks.
+
+## EMULATOR
+A switch 2 emulator is in development in this branch with horizonOS, to test kernel escalation
 
 ## First build
 
